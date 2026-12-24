@@ -8,7 +8,7 @@ import { GithubIcon, LinkedinIcon } from "./ui";
 
 function SocialSquare({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   const cls =
-    "flex size-12 items-center justify-center bg-fog text-ink shadow-[0_4px_6px_rgba(0,0,0,0.25)] transition-all duration-300";
+    "flex size-12 items-center justify-center bg-[#F9C80E] text-ink shadow-[0_4px_6px_rgba(0,0,0,0.25)] transition-all duration-300";
   if (!href)
     return (
       <span aria-label={`${label} (coming soon)`} title={`${label} — coming soon`} className={`${cls} cursor-not-allowed opacity-60`}>
@@ -27,14 +27,12 @@ function SocialSquare({ href, label, children }: { href: string; label: string; 
 function Portrait() {
   if (profile.image) {
     return (
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] bg-gradient-to-b from-[#f2f2f2] via-[#dcdcdc] to-[#a9a9a9] shadow-[0_30px_80px_-30px_rgba(255,255,255,0.25)]">
-        <div className="absolute inset-x-0 top-0 h-1/2 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.9),transparent_70%)]" />
+      <div className="relative aspect-[982/776] w-full">
         <Image src={profile.image} alt={`Portrait of ${profile.firstName} ${profile.lastName}`} fill priority
-          sizes="(min-width: 1024px) 34vw, 80vw" className="object-cover object-bottom" />
+          sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]" />
       </div>
     );
-  }
-  return (
+  }  return (
     <div role="img" aria-label={`${profile.firstName} ${profile.lastName} monogram`}
       className="dots relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] border border-white/10 bg-gradient-to-b from-neutral-800 to-neutral-950">
       {/* soft light from above */}
@@ -64,7 +62,7 @@ export default function Hero() {
   const mail = socials.email ? `mailto:${socials.email}` : "";
 
   return (
-    <section id="top" aria-labelledby="hero-name" className="relative overflow-hidden bg-fog lg:min-h-[100svh]">
+    <section id="top" aria-labelledby="hero-name" className="relative overflow-hidden bg-[#F9C80E] lg:min-h-[100svh]">
       {/* black diagonal panel (desktop) */}
       <motion.div
         aria-hidden="true"
@@ -83,7 +81,7 @@ export default function Hero() {
             <br />
             {profile.lastName}
           </motion.h1>
-          <motion.p {...up(0.3)} className="mt-5 font-display text-lg font-bold text-ash sm:text-xl">{profile.headline}</motion.p>
+          <motion.p {...up(0.3)} className="mt-5 font-display text-lg font-bold text-ink/60 sm:text-xl">{profile.headline}</motion.p>
 
           <motion.div {...up(0.4)} className="mt-12 flex flex-wrap items-center gap-5">
             <SocialSquare href={mail} label="Email"><AtSign className="size-6" strokeWidth={2.5} /></SocialSquare>
@@ -99,12 +97,12 @@ export default function Hero() {
         </div>
 
         {/* portrait: black block on mobile, sits on the diagonal panel on desktop */}
-        <div className="relative -mx-6 flex items-end justify-center bg-ink px-6 pt-12 lg:mx-0 lg:bg-transparent lg:px-0 lg:pt-28">
+        <div className="relative -mx-6 flex items-end justify-center bg-ink px-6 pt-12 lg:mx-0 lg:bg-transparent lg:px-0 lg:pt-24">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.35, ease }}
-            className="w-[78%] max-w-[420px] lg:w-[82%] lg:translate-x-[8%]"
+            className="w-full max-w-[460px] lg:max-w-[640px] lg:translate-x-[6%]"
           >
             <Portrait />
           </motion.div>
