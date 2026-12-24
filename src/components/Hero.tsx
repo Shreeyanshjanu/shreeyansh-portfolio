@@ -27,9 +27,10 @@ function SocialSquare({ href, label, children }: { href: string; label: string; 
 function Portrait() {
   if (profile.image) {
     return (
-      <div className="relative aspect-[4/5] w-full">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] bg-gradient-to-b from-[#f2f2f2] via-[#dcdcdc] to-[#a9a9a9] shadow-[0_30px_80px_-30px_rgba(255,255,255,0.25)]">
+        <div className="absolute inset-x-0 top-0 h-1/2 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.9),transparent_70%)]" />
         <Image src={profile.image} alt={`Portrait of ${profile.firstName} ${profile.lastName}`} fill priority
-          sizes="(min-width: 1024px) 34vw, 80vw" className="object-cover object-top" />
+          sizes="(min-width: 1024px) 34vw, 80vw" className="object-cover object-bottom" />
       </div>
     );
   }
