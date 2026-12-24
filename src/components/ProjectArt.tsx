@@ -60,8 +60,8 @@ export default function ProjectArt({ art }: { art: Art }) {
       return (
         <svg viewBox="0 0 400 250" className={common} aria-hidden="true">
           {Array.from({ length: 34 }).map((_, i) => {
-            const h = 14 + Math.abs(Math.sin(i * 0.55) * 70) + (i % 3) * 6;
-            return <rect key={i} x={62 + i * 8.2} y={125 - h / 2} width="4" height={h} rx="2" fill="currentColor" opacity={0.25 + (i % 5) * 0.14} />;
+            const h = Math.round(14 + Math.abs(Math.sin(i * 0.55) * 70) + (i % 3) * 6);
+            return <rect key={i} x={Math.round(62 + i * 8.2)} y={125 - Math.round(h / 2)} width="4" height={h} rx="2" fill="currentColor" opacity={0.25 + (i % 5) * 0.14} />;
           })}
           <g fontFamily="sans-serif" fontWeight="700" fill="currentColor">
             <text x="70" y="50" fontSize="22" opacity=".85">नमस्ते</text>

@@ -45,7 +45,7 @@ export const profile = {
   image: "/profile-cutout.png",
 
   /** Resume PDF: put it in /public (e.g. /public/resume.pdf) and set "/resume.pdf" */
-  resumeUrl: "",
+  resumeUrl: "/Shreeyansh_Janu_CV.pdf",
 
   intro: [
     "I am a B.Tech Information Technology student passionate about software engineering, artificial intelligence, and building practical technology solutions.",

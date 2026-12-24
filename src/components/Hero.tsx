@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { AtSign, ArrowDown, FileText } from "lucide-react";
+import { AtSign, ArrowDown, Download } from "lucide-react";
 import { profile, socials } from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon } from "./ui";
 
@@ -87,13 +87,19 @@ export default function Hero() {
             <SocialSquare href={mail} label="Email"><AtSign className="size-6" strokeWidth={2.5} /></SocialSquare>
             <SocialSquare href={socials.github} label="GitHub"><GithubIcon className="size-6" /></SocialSquare>
             <SocialSquare href={socials.linkedin} label="LinkedIn"><LinkedinIcon className="size-5" /></SocialSquare>
-            {profile.resumeUrl && (
-              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer"
-                className="ml-2 inline-flex items-center gap-2 border-b-2 border-ink pb-1 text-xs font-bold uppercase tracking-[0.14em] transition-opacity hover:opacity-60">
-                <FileText className="size-4" /> Resume
-              </a>
-            )}
           </motion.div>
+
+          {profile.resumeUrl && (
+            <motion.div {...up(0.5)} className="mt-8">
+              <a href={profile.resumeUrl} download
+                className="group inline-flex items-center gap-3 rounded-full bg-ink py-3.5 pl-6 pr-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-12px_rgba(0,0,0,0.7)]">
+                Download Resume
+                <span className="flex size-8 items-center justify-center rounded-full bg-[#F9C80E] text-ink transition-transform duration-300 group-hover:translate-y-0.5">
+                  <Download className="size-4" strokeWidth={2.5} />
+                </span>
+              </a>
+            </motion.div>
+          )}
         </div>
 
         {/* portrait: black block on mobile, sits on the diagonal panel on desktop */}
