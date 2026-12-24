@@ -42,7 +42,7 @@ export const profile = {
    * A cut-out photo with a transparent background (.png) matches the
    * reference design best. Leave "" to show the designed placeholder.
    */
-  image: "/profile-cutout.png",
+  image: "/profile-main.png",
 
   /** Resume PDF: put it in /public (e.g. /public/resume.pdf) and set "/resume.pdf" */
   resumeUrl: "/Shreeyansh_Janu_CV.pdf",

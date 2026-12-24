@@ -27,12 +27,17 @@ function SocialSquare({ href, label, children }: { href: string; label: string; 
 function Portrait() {
   if (profile.image) {
     return (
-      <div className="relative aspect-[982/776] w-full">
-        <Image src={profile.image} alt={`Portrait of ${profile.firstName} ${profile.lastName}`} fill priority
-          sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]" />
+      <div className="relative mx-auto w-[86%]">
+        {/* yellow offset outline */}
+        <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] border-[3px] border-[#F9C80E]" />
+        <div className="relative aspect-square overflow-hidden rounded-[28px] bg-neutral-200 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]">
+          <Image src={profile.image} alt={`Portrait of ${profile.firstName} ${profile.lastName}`} fill priority
+            sizes="(min-width: 1024px) 36vw, 80vw" className="object-cover object-top" />
+        </div>
       </div>
     );
-  }  return (
+  }
+  return (
     <div role="img" aria-label={`${profile.firstName} ${profile.lastName} monogram`}
       className="dots relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] border border-white/10 bg-gradient-to-b from-neutral-800 to-neutral-950">
       {/* soft light from above */}
@@ -103,12 +108,12 @@ export default function Hero() {
         </div>
 
         {/* portrait: black block on mobile, sits on the diagonal panel on desktop */}
-        <div className="relative -mx-6 flex items-end justify-center bg-ink px-6 pt-12 lg:mx-0 lg:bg-transparent lg:px-0 lg:pt-24">
+        <div className="relative -mx-6 flex items-center justify-center bg-ink px-6 py-14 lg:mx-0 lg:bg-transparent lg:px-0 lg:py-28">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.35, ease }}
-            className="w-full max-w-[460px] lg:max-w-[640px] lg:translate-x-[6%]"
+            className="w-full max-w-[400px] lg:max-w-[480px] lg:translate-x-[8%]"
           >
             <Portrait />
           </motion.div>
