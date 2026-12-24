@@ -42,7 +42,7 @@ export const profile = {
    * A cut-out photo with a transparent background (.png) matches the
    * reference design best. Leave "" to show the designed placeholder.
    */
-  image: "/profile.png",
+  image: "/profile-photo.png",
 
   /** Resume PDF: put it in /public (e.g. /public/resume.pdf) and set "/resume.pdf" */
   resumeUrl: "",
@@ -130,7 +130,7 @@ export const projects: {
     tags: ["Flutter", "FastAPI", "Supabase", "Riverpod", "Firebase Cloud Messaging", "RAG"],
     category: "Full-stack",
     art: "swap",
-    image: "/profile.png",
+    image: "",
     github: "",
     demo: "",
   },
@@ -142,7 +142,7 @@ export const projects: {
     tags: ["Python", "LangChain", "OpenAI Embeddings", "Qdrant", "OpenRouter", "RAG"],
     category: "AI / ML",
     art: "tutor",
-    image: "/profile.png",
+    image: "",
     github: "",
     demo: "",
   },
@@ -154,7 +154,7 @@ export const projects: {
     tags: ["Python", "YOLOv6", "FastAPI", "Flutter", "Database Integration"],
     category: "AI / ML",
     art: "detect",
-    image: "/profile.png",
+    image: "",
     github: "",
     demo: "",
   },
@@ -166,7 +166,7 @@ export const projects: {
     tags: ["Flutter", "Android Development", "Speech Processing"],
     category: "Mobile",
     art: "wave",
-    image: "/profile.png",
+    image: "",
     github: "",
     demo: "",
   },
@@ -178,7 +178,7 @@ export const projects: {
     tags: ["Python", "Deep Learning", "Satellite Imagery", "FastAPI"],
     category: "AI / ML",
     art: "satellite",
-    image: "/profile.png",
+    image: "",
     github: "",
     demo: "",
   },
@@ -190,7 +190,7 @@ export const projects: {
     tags: ["Flutter", "Dart", "AI APIs", "Generative AI"],
     category: "Mobile",
     art: "api",
-    image: "/profile.png",
+    image: "",
     github: "",
     demo: "",
     status: "Ongoing",
