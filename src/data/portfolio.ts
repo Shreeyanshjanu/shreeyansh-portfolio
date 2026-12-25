@@ -15,7 +15,7 @@ export type SkillIcon =
 export type ProjectCategory = "AI / ML" | "Mobile" | "Full-stack";
 
 export type ProjectArt =
-  | "swap" | "tutor" | "detect" | "wave" | "satellite" | "api";
+  | "swap" | "tutor" | "detect" | "phone-server" | "wave" | "satellite" | "api";
 
 export const site = {
   /** Used for <title>, Open Graph and the footer. */
@@ -159,6 +159,7 @@ export const skillGroups: { title: string; icon: SkillIcon; items: Skill[] }[] =
 ];
 /**
  * PROJECTS
+ * - Cards appear in this order, including within category filters.
  * - image: optional screenshot path in /public (e.g. "/projects/hostelswap.png").
  *          Leave "" to show the built-in illustrated preview (`art`).
  * - github / demo: leave "" until available.
@@ -176,6 +177,32 @@ export const projects: {
   demo: string;
   status?: string;
 }[] = [
+  {
+    name: "Smart Waste Detection",
+    subtitle: "Computer vision for recycling",
+    description:
+      "Users sign in with their face, then take or upload a photo to classify a waste item. A dashboard tracks their recycling points and scan history.",
+    tags: ["Python", "Streamlit", "FastAPI", "YOLO", "ONNX Runtime", "Supabase"],
+    category: "AI / ML",
+    art: "detect",
+    previewLabel: "Smart Waste",
+    image: "",
+    github: "https://github.com/Shreeyanshjanu/waste-detection-live-app",
+    demo: "https://shreeyansh-smart-waste.streamlit.app/",
+  },
+  {
+    name: "Phone to Any Server",
+    subtitle: "Local hosting on Android",
+    description:
+      "Run FastAPI apps, static websites and Python scripts directly on an Android phone. Each project gets its own SQLite database and can run offline.",
+    tags: ["Android", "Kotlin", "Python 3.13", "FastAPI", "SQLite", "Chaquopy"],
+    category: "Mobile",
+    art: "phone-server",
+    previewLabel: "Phone to Any Server",
+    image: "",
+    github: "https://github.com/Shreeyanshjanu/Phone_To_Any_Server",
+    demo: "https://shreeyanshjanu.github.io/Phone_To_Any_Server/",
+  },
   {
     name: "HostelSwap",
     subtitle: "Hostel Room Swap Matchmaker",
@@ -199,19 +226,6 @@ export const projects: {
     image: "",
     github: "",
     demo: "",
-  },
-  {
-    name: "Smart Waste Detection",
-    subtitle: "Computer vision for recycling",
-    description:
-      "Users sign in with their face, then take or upload a photo to classify a waste item. A dashboard tracks their recycling points and scan history.",
-    tags: ["Python", "Streamlit", "FastAPI", "YOLO", "ONNX Runtime", "Supabase"],
-    category: "AI / ML",
-    art: "detect",
-    previewLabel: "Smart Waste",
-    image: "",
-    github: "https://github.com/Shreeyanshjanu/waste-detection-live-app",
-    demo: "https://shreeyansh-smart-waste.streamlit.app/",
   },
   {
     name: "Offline Multilingual Transceiver",

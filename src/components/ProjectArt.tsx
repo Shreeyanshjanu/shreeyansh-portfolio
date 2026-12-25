@@ -6,6 +6,36 @@ export default function ProjectArt({ art, label }: { art: Art; label?: string })
   const common = "h-full w-full text-white transition-transform duration-700 ease-out group-hover:scale-[1.04]";
 
   switch (art) {
+    case "phone-server":
+      return (
+        <svg viewBox="0 0 400 250" className={common} aria-hidden="true">
+          <defs>
+            <radialGradient id="phone-halo">
+              <stop stopColor="#5d7fff" stopOpacity=".32" />
+              <stop offset="1" stopColor="#214ae8" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="phone-cloud" x1="0" y1="0" x2="1" y2="1">
+              <stop stopColor="#91baff" />
+              <stop offset="1" stopColor="#365bfc" />
+            </linearGradient>
+          </defs>
+          <g transform={label ? "translate(200 102)" : "translate(200 125)"}>
+            <circle r="115" fill="url(#phone-halo)" />
+            <g fill="none" stroke="#e1eaff" strokeWidth="3.5" strokeLinecap="round">
+              <rect x="-41" y="-73" width="82" height="146" rx="15" />
+              <path d="M-9-63h18M-12 63h24" />
+            </g>
+            {/* Cloud mark from the project's landing page, with a terminal prompt. */}
+            <path transform="translate(-66 -66) scale(5.5)" fill="url(#phone-cloud)"
+              d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" />
+            <path d="M-19-8l13 13-13 13M3 18h18" fill="none" stroke="white" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+          {label && (
+            <text x="200" y="215" textAnchor="middle" className="font-display" fill="currentColor"
+              fontWeight="700" fontSize="27" letterSpacing="-.8">{label}</text>
+          )}
+        </svg>
+      );
     case "swap":
       return (
         <svg viewBox="0 0 400 250" className={common} aria-hidden="true">

@@ -11,6 +11,7 @@
 - Open Skills on desktop and mobile. Check the layered section symbol, five distinct category symbols, readable headings, no horizontal overflow and all 30 individual labels and icons.
 
 ## Projects and contact
-- Filter Portfolio by AI / ML, Full-stack, Mobile and All. Expect 3, 1, 2 and 6 cards. Unassigned links stay inactive.
+- Filter Portfolio by AI / ML, Full-stack, Mobile and All. Expect 3, 1, 3 and 7 cards. Unassigned links stay inactive.
+- All starts with Smart Waste Detection, then Phone to Any Server. Mobile starts with Phone to Any Server. Its preview and Live demo open the GitHub Pages site, and GitHub opens the Phone_To_Any_Server repository in a new tab.
 - In All and AI / ML, check the Smart Waste Detection recycling mark, description and tags. The preview and Live demo open Smart Waste on Streamlit; GitHub opens the waste-detection-live-app repository. Each opens in a new tab.
 - Check Experience, Achievements, coding profiles and Education, then type in the contact fields and verify required-field validation without sending anything.
