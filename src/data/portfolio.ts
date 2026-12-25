@@ -54,8 +54,8 @@ export const profile = {
   resumeUrl: "https://drive.google.com/file/d/1l-N7hlRVEFO_8cZUdyKrwRQTbtSigwGf/view",
 
   intro: [
-    "I am a B.Tech Information Technology student passionate about software engineering, artificial intelligence, and building practical technology solutions.",
-    "I enjoy solving complex problems, developing full-stack applications, and exploring AI-powered systems. My interests include backend engineering, AI/ML, LLM applications, and mobile application development.",
+    "I am a B.Tech Information Technology student passionate about Artificial Intelligence, Machine Learning, and building intelligent software solutions.",
+    "I enjoy developing end-to-end AI applications, exploring NLP, LLMs, RAG pipelines, and agentic workflows, while also working with backend engineering, APIs, and mobile application development. I love turning complex ideas into practical, scalable, and impactful solutions.",
   ],
 };
 
@@ -83,33 +83,77 @@ export const focusAreas = [
   },
 ];
 
-export const skillGroups: { title: string; icon: SkillIcon; items: string[] }[] = [
-  { title: "Programming Languages", icon: "code", items: ["C++", "Python", "Dart", "SQL"] },
+/**
+ * SKILLS
+ * - logo: path to an SVG/PNG logo in /public/skills (brand logos).
+ * - icon: used when there is no brand logo. One of:
+ *         "database" | "brain" | "network" | "layers" | "bot" | "sparkles" | "server" | "message"
+ */
+export type SkillGlyph = "database" | "brain" | "network" | "layers" | "bot" | "sparkles" | "server" | "message";
+export type Skill = { name: string; logo?: string; icon?: SkillGlyph };
+
+export const skillGroups: { title: string; icon: SkillIcon; items: Skill[] }[] = [
+  {
+    title: "Programming Languages",
+    icon: "code",
+    items: [
+      { name: "C++", logo: "/skills/cplusplus.svg" },
+      { name: "Python", logo: "/skills/python.svg" },
+      { name: "Dart", logo: "/skills/dart.svg" },
+      { name: "SQL", icon: "database" },
+    ],
+  },
   {
     title: "Frontend & Mobile",
     icon: "layout",
-    items: ["React", "Next.js", "Flutter", "HTML", "CSS", "JavaScript", "TypeScript"],
+    items: [
+      { name: "Flutter", logo: "/skills/flutter.svg" },
+      { name: "Dart", logo: "/skills/dart.svg" },
+      { name: "Supabase", logo: "/skills/supabase.svg" },
+      { name: "Firebase", logo: "/skills/firebase.svg" },
+    ],
   },
   {
     title: "Backend Development",
     icon: "server",
-    items: ["FastAPI", "REST APIs", "PostgreSQL", "Supabase", "Firebase"],
+    items: [
+      { name: "FastAPI", logo: "/skills/fastapi.svg" },
+      { name: "REST APIs", icon: "network" },
+      { name: "PostgreSQL", logo: "/skills/postgresql.svg" },
+      { name: "Supabase", logo: "/skills/supabase.svg" },
+      { name: "Firebase", logo: "/skills/firebase.svg" },
+    ],
   },
   {
     title: "AI/ML & Generative AI",
     icon: "brain",
     items: [
-      "Machine Learning", "Deep Learning", "LangChain", "LangGraph", "RAG",
-      "LLM Applications", "OpenAI APIs", "Hugging Face", "Qdrant", "ChromaDB",
+      { name: "Machine Learning", icon: "brain" },
+      { name: "Deep Learning", icon: "layers" },
+      { name: "LangChain", logo: "/skills/langchain.svg" },
+      { name: "LangGraph", logo: "/skills/langgraph.svg" },
+      { name: "RAG", icon: "sparkles" },
+      { name: "LLM Applications", icon: "message" },
+      { name: "Agentic AI", icon: "bot" },
+      { name: "OpenAI APIs", logo: "/skills/openai.svg" },
+      { name: "Hugging Face", logo: "/skills/huggingface.svg" },
+      { name: "ChromaDB", icon: "database" },
     ],
   },
   {
     title: "Developer Tools",
     icon: "wrench",
-    items: ["Git & GitHub", "Postman", "Jupyter Notebook", "Google Colab", "Android Studio", "VS Code"],
+    items: [
+      { name: "Git", logo: "/skills/git.svg" },
+      { name: "GitHub", logo: "/skills/github.svg" },
+      { name: "Postman", logo: "/skills/postman.svg" },
+      { name: "Jupyter Notebook", logo: "/skills/jupyter.svg" },
+      { name: "Google Colab", logo: "/skills/googlecolab.svg" },
+      { name: "Android Studio", logo: "/skills/androidstudio.svg" },
+      { name: "VS Code", logo: "/skills/visualstudiocode.svg" },
+    ],
   },
 ];
-
 /**
  * PROJECTS
  * - image: optional screenshot path in /public (e.g. "/projects/hostelswap.png").

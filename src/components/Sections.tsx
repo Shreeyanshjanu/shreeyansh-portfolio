@@ -5,11 +5,11 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Brain, Code2, LayoutTemplate, Server, Wrench, Smartphone, Database, ExternalLink,
-  GraduationCap, ArrowUp, Send, Mail, Briefcase, Trophy, Sparkles, Layers,
+  GraduationCap, ArrowUp, Send, Mail, Briefcase, Trophy, Sparkles, Layers, Network, Bot, MessageSquareText,
 } from "lucide-react";
 import {
   profile, focusAreas, skillGroups, projects, experience, achievements, education, contact, socials,
-  type SkillIcon, type ProjectCategory,
+  type SkillIcon, type SkillGlyph, type ProjectCategory,
 } from "@/data/portfolio";
 import { Reveal, SectionTitle, LinkButton, GithubIcon, LinkedinIcon, LeetcodeIcon } from "./ui";
 import ProjectArt from "./ProjectArt";
@@ -18,6 +18,9 @@ const skillIcons: Record<SkillIcon, React.ElementType> = {
   code: Code2, layout: LayoutTemplate, server: Server, brain: Brain, wrench: Wrench,
 };
 const focusIcons = [Database, Brain, Smartphone];
+const glyphs: Record<SkillGlyph, React.ElementType> = {
+  database: Database, brain: Brain, network: Network, layers: Layers, bot: Bot, sparkles: Sparkles, server: Server, message: MessageSquareText,
+};
 
 /* ------------------------------- ABOUT ------------------------------- */
 export function About() {
@@ -77,11 +80,22 @@ export function Skills() {
                     <h3 className="font-sans text-sm font-bold uppercase tracking-[0.14em]">{g.title}</h3>
                   </div>
                   <ul className="mt-6 flex flex-wrap gap-2">
-                    {g.items.map((s) => (
-                      <li key={s} className="border border-neutral-300 px-3 py-1.5 text-[13px] font-medium text-neutral-700 transition-colors hover:border-ink hover:bg-ink hover:text-white">
-                        {s}
-                      </li>
-                    ))}
+                    {g.items.map((s) => {
+                      const Glyph = s.icon ? glyphs[s.icon] : null;
+                      return (
+                        <li key={s.name} className="group/skill flex items-center gap-2 border border-neutral-200 bg-white py-1.5 pl-2 pr-3 text-[13px] font-medium text-neutral-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink hover:text-ink">
+                          <span className="flex size-6 items-center justify-center">
+                            {s.logo ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={s.logo} alt="" width={20} height={20} loading="lazy" className="size-5 object-contain" />
+                            ) : Glyph ? (
+                              <Glyph className="size-[18px] text-ink" strokeWidth={1.8} />
+                            ) : null}
+                          </span>
+                          {s.name}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </article>
               </Reveal>
