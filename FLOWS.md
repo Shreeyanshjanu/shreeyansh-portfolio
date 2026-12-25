@@ -1,5 +1,9 @@
 # Main flows
 
+## Production
+- Check the production URL without signing in. Verify the canonical and Open Graph URLs use the production domain, the live portrait loads and no editing instructions appear in Experience.
+- Check the production deployment's Git source against the latest commit on main.
+
 ## Portfolio navigation
 - Start: home. Check the portrait and Codolio hover, social and resume destinations.
 - Use the header and mobile menu to visit About me, Skills, Portfolio, Achievements and Contact. Explore leads to Portfolio. Back to top returns home.

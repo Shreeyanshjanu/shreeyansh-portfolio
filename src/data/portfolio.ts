@@ -19,7 +19,7 @@ export type ProjectArt =
 
 export const site = {
   /** Used for <title>, Open Graph and the footer. */
-  url: "", // EDIT ME: your deployed URL, e.g. "https://shreeyansh.dev"
+  url: "", // Leave empty to use the Vercel production domain, or enter a custom URL.
   title: "Shreeyansh Janu — Software Engineer & AI/ML Developer",
   description:
     "Portfolio of Shreeyansh Janu, a B.Tech IT student at LPU building full-stack apps, AI/LLM systems and Flutter mobile apps.",
@@ -283,22 +283,15 @@ export const projects: {
 
 /**
  * EXPERIENCE / CONTRIBUTIONS
- * Placeholder entries — replace with real roles, internships or
- * open-source contributions. Set to [] to hide the section.
+ * Copy the role below for each new entry. Leave period empty to omit dates.
+ * Set the array to [] to hide the section.
  */
 export const experience: { role: string; org: string; period: string; text: string; placeholder?: boolean }[] = [
   {
-    role: "Your role or contribution", // EDIT ME
-    org: "Organization / Open-source project", // EDIT ME
-    period: "Month Year — Present", // EDIT ME
-    text: "Describe what you built, the stack you used and the impact it had. This entry is a placeholder.", // EDIT ME
-    placeholder: true,
-  },
-  {
     role: "Android App Developer",
     org: "Independent",
-    period: "Dates — EDIT ME",
-    text: "Developed and published Android applications. Add the app names and store links here.", // EDIT ME
+    period: "",
+    text: "Developed and published Android applications.",
   },
 ];
 

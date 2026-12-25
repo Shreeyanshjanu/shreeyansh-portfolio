@@ -7,9 +7,11 @@ const raleway = Raleway({ subsets: ["latin"], variable: "--font-raleway", weight
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", weight: ["400", "500", "600", "700"] });
 
 const fullName = `${profile.firstName} ${profile.lastName}`;
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = site.url || (productionHost ? `https://${productionHost}` : "");
 
 export const metadata: Metadata = {
-  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
+  ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
   title: site.title,
   description: site.description,
   authors: [{ name: fullName }],
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     siteName: fullName,
-    ...(site.url ? { url: site.url } : {}),
+    ...(siteUrl ? { url: siteUrl } : {}),
   },
   twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };

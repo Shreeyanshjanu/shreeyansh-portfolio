@@ -213,7 +213,7 @@ export function Experience() {
                 <div className={`bg-white p-7 ${e.placeholder ? "border border-dashed border-neutral-400" : "border border-neutral-200"}`}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-display text-xl font-bold">{e.role}</h3>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-ash">{e.period}</span>
+                    {e.period && <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-ash">{e.period}</span>}
                   </div>
                   <p className="mt-1 text-sm font-semibold text-neutral-700">{e.org}</p>
                   <p className="mt-3 text-sm leading-7 text-neutral-600">{e.text}</p>
