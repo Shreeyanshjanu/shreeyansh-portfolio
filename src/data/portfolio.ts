@@ -204,6 +204,20 @@ export const projects: {
     demo: "https://shreeyanshjanu.github.io/Phone_To_Any_Server/",
   },
   {
+    name: "Orbit AI Tutor",
+    subtitle: "Document Q&A and adaptive quizzes",
+    description:
+      "Students ask questions about their notes, check answers against cited pages and practice with quizzes that adapt to their recent answers.",
+    tags: ["Python", "Streamlit", "FastAPI", "LangChain", "LangGraph", "Supabase"],
+    category: "AI / ML",
+    art: "tutor",
+    previewLabel: "Orbit AI Tutor",
+    image: "",
+    github: "https://github.com/Shreeyanshjanu/ai_tutor_chatbot",
+    demo: "https://orbit-ai-tutor-shreeyansh.streamlit.app/",
+    status: "Invite only",
+  },
+  {
     name: "HostelSwap",
     subtitle: "Hostel Room Swap Matchmaker",
     description:
@@ -211,18 +225,6 @@ export const projects: {
     tags: ["Flutter", "FastAPI", "Supabase", "Riverpod", "Firebase Cloud Messaging", "RAG"],
     category: "Full-stack",
     art: "swap",
-    image: "",
-    github: "",
-    demo: "",
-  },
-  {
-    name: "Adaptive AI Tutor",
-    subtitle: "Agentic AI PDF-Based Learning Assistant",
-    description:
-      "An AI-powered learning assistant that uses document retrieval, contextual answers, page citations, quizzes, and learning progress tracking.",
-    tags: ["Python", "LangChain", "OpenAI Embeddings", "Qdrant", "OpenRouter", "RAG"],
-    category: "AI / ML",
-    art: "tutor",
     image: "",
     github: "",
     demo: "",

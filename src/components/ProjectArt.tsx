@@ -54,21 +54,25 @@ export default function ProjectArt({ art, label }: { art: Art; label?: string })
     case "tutor":
       return (
         <svg viewBox="0 0 400 250" className={common} aria-hidden="true">
-          <rect x="70" y="45" width="120" height="160" rx="8" {...s} />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <rect key={i} x="88" y={70 + i * 18} width={i % 2 ? 64 : 84} height="6" rx="3" fill="currentColor" opacity={i === 2 ? 0.9 : 0.25} />
-          ))}
-          <path d="M190 103c30 0 30-20 55-20" {...s} strokeDasharray="4 5" opacity=".6" />
-          <rect x="230" y="60" width="110" height="46" rx="12" fill="currentColor" opacity=".12" />
-          <rect x="244" y="74" width="70" height="6" rx="3" fill="currentColor" opacity=".7" />
-          <rect x="244" y="86" width="50" height="6" rx="3" fill="currentColor" opacity=".35" />
-          <rect x="230" y="120" width="110" height="70" rx="12" {...s} opacity=".8" />
-          {[0, 1, 2].map((i) => (
-            <g key={i}>
-              <circle cx="248" cy={140 + i * 16} r="5" {...s} strokeWidth={1.5} fill={i === 1 ? "currentColor" : "none"} />
-              <rect x="260" y={137 + i * 16} width="60" height="6" rx="3" fill="currentColor" opacity=".3" />
+          <defs>
+            <radialGradient id="orbit-halo">
+              <stop stopColor="#51d7c4" stopOpacity=".27" />
+              <stop offset="1" stopColor="#245663" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {/* Orbit mark adapted from ai_tutor_chatbot/docs/orbit.svg. */}
+          <g transform={label ? "translate(200 104)" : "translate(200 125)"}>
+            <circle r="116" fill="url(#orbit-halo)" />
+            <g fill="none" stroke="#84ecd3" strokeWidth="3" transform="scale(3.4)">
+              <circle r="14" />
+              <ellipse rx="24" ry="7" transform="rotate(-35)" />
+              <circle cx="15" cy="-16" r="2" fill="#84ecd3" />
             </g>
-          ))}
+          </g>
+          {label && (
+            <text x="200" y="215" textAnchor="middle" className="font-display" fill="currentColor"
+              fontWeight="700" fontSize="27" letterSpacing="-.8">{label}</text>
+          )}
         </svg>
       );
     case "detect":
