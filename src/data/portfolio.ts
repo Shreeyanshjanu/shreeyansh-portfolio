@@ -15,7 +15,7 @@ export type SkillIcon =
 export type ProjectCategory = "AI / ML" | "Mobile" | "Full-stack";
 
 export type ProjectArt =
-  | "swap" | "tutor" | "detect" | "phone-server" | "wave" | "satellite" | "api";
+  | "swap" | "tutor" | "detect" | "phone-server" | "object-editor" | "wave" | "satellite" | "api";
 
 export const site = {
   /** Used for <title>, Open Graph and the footer. */
@@ -216,6 +216,19 @@ export const projects: {
     github: "https://github.com/Shreeyanshjanu/ai_tutor_chatbot",
     demo: "https://orbit-ai-tutor-shreeyansh.streamlit.app/",
     status: "Invite only",
+  },
+  {
+    name: "Selective Object Editor",
+    subtitle: "Image segmentation and recoloring",
+    description:
+      "Click an object in a photo to recolor it while preserving its texture and shadows. Refine the selection with extra clicks and compare the result with the original.",
+    tags: ["Python", "PyTorch", "SAM", "OpenCV", "NumPy", "Gradio"],
+    category: "AI / ML",
+    art: "object-editor",
+    previewLabel: "Selective Object Editor",
+    image: "",
+    github: "https://github.com/Shreeyanshjanu/selective-object-editor",
+    demo: "https://huggingface.co/spaces/shreeyanshJanu/selective-object-editor-2",
   },
   {
     name: "HostelSwap",

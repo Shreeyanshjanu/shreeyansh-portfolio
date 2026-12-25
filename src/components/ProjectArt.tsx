@@ -6,6 +6,33 @@ export default function ProjectArt({ art, label }: { art: Art; label?: string })
   const common = "h-full w-full text-white transition-transform duration-700 ease-out group-hover:scale-[1.04]";
 
   switch (art) {
+    case "object-editor":
+      return (
+        <svg viewBox="0 0 400 250" className={common} aria-hidden="true">
+          <defs>
+            <radialGradient id="editor-halo">
+              <stop stopColor="#9685ff" stopOpacity=".3" />
+              <stop offset="1" stopColor="#7565ef" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {/* Color wheel and pointer from selective-object-editor/images/readme/mark.svg. */}
+          <g transform={label ? "translate(200 103)" : "translate(200 125)"}>
+            <circle r="115" fill="url(#editor-halo)" />
+            <g transform="scale(2.45) translate(-41 -40)">
+              <path d="M15 26v-7q0-4 4-4h7m21 0h7q4 0 4 4v7M15 47v7q0 4 4 4h7"
+                fill="none" stroke="white" strokeLinecap="round" strokeWidth="3" />
+              <circle cx="36.5" cy="36.5" r="15.5" fill="#9685ff" />
+              <path d="M21 36.5a15.5 15.5 0 0 1 15.5-15.5v15.5L25.54 47.46A15.45 15.45 0 0 1 21 36.5Z" fill="#4fdbc6" />
+              <path d="M36.5 21A15.5 15.5 0 0 1 52 36.5H36.5Z" fill="#ffd466" />
+              <path d="M39 38l10.5 27 4-9L63 66l5-5-9.5-9.5 9-4Z" fill="white" stroke="#1a2138" strokeWidth="3.2" strokeLinejoin="round" />
+            </g>
+          </g>
+          {label && (
+            <text x="200" y="215" textAnchor="middle" className="font-display" fill="currentColor"
+              fontWeight="700" fontSize="27" letterSpacing="-.8">{label}</text>
+          )}
+        </svg>
+      );
     case "phone-server":
       return (
         <svg viewBox="0 0 400 250" className={common} aria-hidden="true">
