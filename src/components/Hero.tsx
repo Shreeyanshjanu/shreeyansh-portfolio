@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { AtSign, ArrowDown, Download } from "lucide-react";
 import { profile, socials } from "@/data/portfolio";
@@ -25,14 +26,24 @@ function SocialSquare({ href, label, children }: { href: string; label: string; 
 
 /** Profile photo, or a designed placeholder when profile.image is "". */
 function Portrait() {
+  const [flipped, setFlipped] = useState(false);
   if (profile.image) {
     return (
       <div className="relative mx-auto w-[86%]">
         {/* yellow offset outline */}
         <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] border-[3px] border-[#F9C80E]" />
-        <div className="relative aspect-square overflow-hidden rounded-[28px] bg-neutral-200 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]">
+        <div
+          className="group/photo relative aspect-square overflow-hidden rounded-[28px] bg-neutral-200 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
+          {...(profile.hoverImage ? { tabIndex: 0, onClick: () => setFlipped((v) => !v), "aria-label": "Photo — hover or tap to see coding profile card" } : {})}
+        >
           <Image src={profile.image} alt={`Portrait of ${profile.firstName} ${profile.lastName}`} fill priority
-            sizes="(min-width: 1024px) 36vw, 80vw" className="object-cover object-top" />
+            sizes="(min-width: 1024px) 36vw, 80vw"
+            className={`object-cover object-top transition-all duration-500 ${profile.hoverImage ? `group-hover/photo:scale-105 group-hover/photo:opacity-0 group-focus/photo:opacity-0 ${flipped ? "opacity-0" : ""}` : ""}`} />
+          {profile.hoverImage && (
+            <Image src={profile.hoverImage} alt={`${profile.firstName}'s coding profile card`} fill
+              sizes="(min-width: 1024px) 36vw, 80vw"
+              className={`bg-white object-contain p-2 transition-all duration-500 group-hover/photo:opacity-100 group-focus/photo:opacity-100 ${flipped ? "opacity-100" : "opacity-0"}`} />
+          )}
         </div>
       </div>
     );
@@ -96,7 +107,7 @@ export default function Hero() {
 
           {profile.resumeUrl && (
             <motion.div {...up(0.5)} className="mt-8">
-              <a href={profile.resumeUrl} download
+              <a href={profile.resumeUrl} {...(profile.resumeUrl.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : { download: true })}
                 className="group inline-flex items-center gap-3 rounded-full bg-ink py-3.5 pl-6 pr-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-12px_rgba(0,0,0,0.7)]">
                 Download Resume
                 <span className="flex size-8 items-center justify-center rounded-full bg-[#F9C80E] text-ink transition-transform duration-300 group-hover:translate-y-0.5">

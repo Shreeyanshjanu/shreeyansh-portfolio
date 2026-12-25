@@ -45,7 +45,13 @@ export const profile = {
   image: "/profile-main.png",
 
   /** Resume PDF: put it in /public (e.g. /public/resume.pdf) and set "/resume.pdf" */
-  resumeUrl: "/Shreeyansh_Janu_CV.pdf",
+  /**
+   * HOVER CARD: image shown when someone hovers over your photo
+   * (e.g. your Codolio card). Put it in /public and set the path, or "" to disable.
+   */
+  hoverImage: "/codolio-card.png",
+
+  resumeUrl: "https://drive.google.com/file/d/1l-N7hlRVEFO_8cZUdyKrwRQTbtSigwGf/view",
 
   intro: [
     "I am a B.Tech Information Technology student passionate about software engineering, artificial intelligence, and building practical technology solutions.",
@@ -55,10 +61,10 @@ export const profile = {
 
 /** Social / coding profile links. Leave "" until you have them. */
 export const socials = {
-  email: "", // EDIT ME: e.g. "you@example.com" (no "mailto:")
-  github: "", // EDIT ME: e.g. "https://github.com/username"
-  linkedin: "", // EDIT ME: e.g. "https://linkedin.com/in/username"
-  leetcode: "", // EDIT ME: e.g. "https://leetcode.com/u/username"
+  email: "arthurmorgan5984@gmail.com",
+  github: "https://github.com/Shreeyanshjanu",
+  linkedin: "https://www.linkedin.com/in/shreeyanshjanu/",
+  leetcode: "https://leetcode.com/u/shreeyanshjanu/",
 };
 
 /** The three focus areas shown under "About me". */
