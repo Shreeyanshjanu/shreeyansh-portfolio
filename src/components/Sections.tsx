@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Brain, Code2, LayoutTemplate, Server, Wrench, Smartphone, Database, ExternalLink,
+  Brain, Braces, MonitorSmartphone, Server, ServerCog, BrainCircuit, ToolCase, Smartphone, Database, ExternalLink,
+  type LucideIcon,
   GraduationCap, ArrowUp, Send, Mail, Briefcase, Trophy, Sparkles, Layers, Network, Bot, MessageSquareText,
 } from "lucide-react";
 import {
@@ -14,8 +15,12 @@ import {
 import { Reveal, SectionTitle, LinkButton, GithubIcon, LinkedinIcon, LeetcodeIcon } from "./ui";
 import ProjectArt from "./ProjectArt";
 
-const skillIcons: Record<SkillIcon, React.ElementType> = {
-  code: Code2, layout: LayoutTemplate, server: Server, brain: Brain, wrench: Wrench,
+const skillIcons: Record<SkillIcon, { Icon: LucideIcon; colors: string }> = {
+  code: { Icon: Braces, colors: "bg-blue-50 text-blue-700" },
+  layout: { Icon: MonitorSmartphone, colors: "bg-sky-50 text-sky-700" },
+  server: { Icon: ServerCog, colors: "bg-teal-50 text-teal-700" },
+  brain: { Icon: BrainCircuit, colors: "bg-violet-50 text-violet-700" },
+  wrench: { Icon: ToolCase, colors: "bg-orange-50 text-orange-700" },
 };
 const focusIcons = [Database, Brain, Smartphone];
 const glyphs: Record<SkillGlyph, React.ElementType> = {
@@ -60,25 +65,29 @@ export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="dots-dark bg-mist py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionTitle id="skills-title">Skills</SectionTitle>
+        <SectionTitle id="skills-title">
+          <span className="flex items-center gap-3">
+            <Layers aria-hidden="true" className="size-6 sm:size-7" /> Skills
+          </span>
+        </SectionTitle>
         <Reveal delay={0.1}>
           <p className="mx-auto mt-8 max-w-xl text-center text-sm leading-7 text-neutral-500">
             The languages, frameworks and tools I use to take ideas from a notebook to production.
           </p>
         </Reveal>
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 md:max-lg:grid-flow-dense lg:grid-cols-6">
           {skillGroups.map((g, i) => {
-            const Icon = skillIcons[g.icon];
-            const span = i < 2 ? "lg:col-span-3" : i === 3 ? "lg:col-span-2 lg:row-span-1" : "lg:col-span-2";
+            const { Icon, colors } = skillIcons[g.icon];
+            const span = i < 2 ? "lg:col-span-3" : i === 3 ? "md:col-span-2" : "lg:col-span-2";
             return (
-              <Reveal key={g.title} delay={0.06 * i} className={`${span} ${i === 3 ? "md:col-span-2 lg:col-span-2" : ""}`}>
+              <Reveal key={g.title} delay={0.06 * i} className={span}>
                 <article className="group h-full border border-neutral-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[8px_8px_0_#0b0b0b]">
-                  <div className="flex items-center gap-4">
-                    <span className="flex size-11 items-center justify-center bg-ink text-white">
-                      <Icon className="size-5" strokeWidth={1.8} />
+                  <h3 className="flex items-center gap-3 font-sans text-sm font-bold uppercase leading-5 tracking-[0.12em]">
+                    <span aria-hidden="true" className={`grid size-12 shrink-0 place-items-center rounded-lg ${colors}`}>
+                      <Icon className="size-7 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110" strokeWidth={1.8} />
                     </span>
-                    <h3 className="font-sans text-sm font-bold uppercase tracking-[0.14em]">{g.title}</h3>
-                  </div>
+                    <span className="text-balance">{g.title}</span>
+                  </h3>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {g.items.map((s) => {
                       const Glyph = s.icon ? glyphs[s.icon] : null;

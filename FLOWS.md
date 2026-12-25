@@ -1,0 +1,12 @@
+# Main flows
+
+## Portfolio navigation
+- Start: home. Check the portrait and Codolio hover, social and resume destinations.
+- Use the header and mobile menu to visit About me, Skills, Portfolio, Achievements and Contact. Explore leads to Portfolio. Back to top returns home.
+
+## Skills
+- Open Skills on desktop and mobile. Check the layered section symbol, five distinct category symbols, readable headings, no horizontal overflow and all 30 individual labels and icons.
+
+## Projects and contact
+- Filter Portfolio by AI / ML, Full-stack, Mobile and All. Expect 3, 1, 2 and 6 cards. Unassigned links stay inactive.
+- Check Experience, Achievements, coding profiles and Education, then type in the contact fields and verify required-field validation without sending anything.
