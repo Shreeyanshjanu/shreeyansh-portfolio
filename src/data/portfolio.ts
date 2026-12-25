@@ -244,16 +244,17 @@ export const projects: {
     demo: "https://shreeyanshjanu.github.io/HostelSwap/",
   },
   {
-    name: "Offline Multilingual Transceiver",
-    subtitle: "Offline Multilingual Communication App",
+    name: "iTantra",
+    subtitle: "Offline multilingual transceiver",
     description:
-      "A multilingual mobile application designed to support communication across Indian languages, with a focus on offline functionality.",
-    tags: ["Flutter", "Android Development", "Speech Processing"],
+      "Push to talk on Android without an internet connection. iTantra recognizes speech in 10 languages on the phone and sends text over local Wi-Fi for others to read or hear aloud.",
+    tags: ["Flutter", "Dart", "Kotlin", "Android", "ONNX", "TCP"],
     category: "Mobile",
     art: "wave",
+    previewLabel: "iTantra",
     image: "",
-    github: "",
-    demo: "",
+    github: "https://github.com/Shreeyanshjanu/offline-multilingual-transceiver",
+    demo: "https://shreeyanshjanu.github.io/offline-multilingual-transceiver/#how",
   },
   {
     name: "Satellite Super Resolution",

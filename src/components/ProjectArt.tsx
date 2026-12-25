@@ -143,15 +143,23 @@ export default function ProjectArt({ art, label }: { art: Art; label?: string })
     case "wave":
       return (
         <svg viewBox="0 0 400 250" className={common} aria-hidden="true">
-          {Array.from({ length: 34 }).map((_, i) => {
-            const h = Math.round(14 + Math.abs(Math.sin(i * 0.55) * 70) + (i % 3) * 6);
-            return <rect key={i} x={Math.round(62 + i * 8.2)} y={125 - Math.round(h / 2)} width="4" height={h} rx="2" fill="currentColor" opacity={0.25 + (i % 5) * 0.14} />;
-          })}
-          <g fontFamily="sans-serif" fontWeight="700" fill="currentColor">
-            <text x="70" y="50" fontSize="22" opacity=".85">नमस्ते</text>
-            <text x="250" y="50" fontSize="22" opacity=".5">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</text>
-            <text x="140" y="225" fontSize="22" opacity=".6">வணக்கம்</text>
+          <defs>
+            <radialGradient id="itantra-halo">
+              <stop stopColor="#88f6a3" stopOpacity=".2" />
+              <stop offset="1" stopColor="#46bc73" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {/* iTantra waveform from offline-multilingual-transceiver/site/media/mark.svg. */}
+          <g transform={label ? "translate(200 103)" : "translate(200 125)"}>
+            <circle r="115" fill="url(#itantra-halo)" />
+            <path d="M4 21v6m8-13v20m8-27v34m8-26v18m8-22v26m8-17v8"
+              transform="scale(3.6) translate(-24 -24)" fill="none" stroke="#88f6a3"
+              strokeWidth="4.3" strokeLinecap="round" />
           </g>
+          {label && (
+            <text x="200" y="215" textAnchor="middle" className="font-display" fill="currentColor"
+              fontWeight="700" fontSize="27" letterSpacing="-.8">{label}</text>
+          )}
         </svg>
       );
     case "satellite":

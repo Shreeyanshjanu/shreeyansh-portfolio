@@ -18,6 +18,7 @@
 - Filter Portfolio by AI / ML, Full-stack, Mobile and All. Expect 4, 1, 3 and 8 cards. Unassigned links stay inactive.
 - Selective Object Editor appears fourth in All and third in AI / ML. Check its color-wheel mark, GitHub repository and Hugging Face Space via both the preview and Live demo.
 - HostelSwap appears fifth in All and alone under Full-stack. Verify the house and arrows, GitHub repository, and GitHub Pages site via the preview and Live demo.
+- iTantra appears sixth in All and second in Mobile. Check the green waveform and repository. Both the preview and Live demo should open the interactive "How it works" section at #how.
 - All starts with Smart Waste Detection, then Phone to Any Server. Mobile starts with Phone to Any Server. Its preview and Live demo open the GitHub Pages site, and GitHub opens the Phone_To_Any_Server repository in a new tab.
 - Orbit AI Tutor is third in All, second in AI / ML and listed only once. Check its Orbit mark, Invite only badge, public GitHub repository, and the preview and Live demo links to the restricted Streamlit workspace.
 - In All and AI / ML, check the Smart Waste Detection recycling mark, description and tags. The preview and Live demo open Smart Waste on Streamlit; GitHub opens the waste-detection-live-app repository. Each opens in a new tab.
