@@ -66,16 +66,28 @@ export default function ProjectArt({ art, label }: { art: Art; label?: string })
     case "swap":
       return (
         <svg viewBox="0 0 400 250" className={common} aria-hidden="true">
-          {[0, 1].map((i) => (
-            <g key={i} transform={`translate(${i ? 240 : 70} 55)`}>
-              <rect width="90" height="140" rx="14" {...s} opacity=".9" />
-              <rect x="14" y="18" width="62" height="40" rx="6" fill="currentColor" opacity=".12" />
-              <rect x="14" y="70" width="44" height="6" rx="3" fill="currentColor" opacity=".5" />
-              <rect x="14" y="84" width="58" height="6" rx="3" fill="currentColor" opacity=".25" />
-              <rect x="14" y="110" width="62" height="16" rx="8" fill="currentColor" opacity={i ? 0.9 : 0.25} />
-            </g>
-          ))}
-          <path d="M175 108h50m-12-12 12 12-12 12M225 142h-50m12-12-12 12 12 12" {...s} strokeLinecap="round" strokeLinejoin="round" />
+          <defs>
+            <radialGradient id="swap-halo">
+              <stop stopColor="#36cb92" stopOpacity=".26" />
+              <stop offset="1" stopColor="#1f6f54" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="swap-house" x1="0" y1="0" x2=".8" y2="1">
+              <stop stopColor="#98f4cb" />
+              <stop offset="1" stopColor="#32be8c" />
+            </linearGradient>
+          </defs>
+          <g transform={label ? "translate(200 102)" : "translate(200 125)"}
+            fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <circle r="115" fill="url(#swap-halo)" />
+            <path d="M-74-10 0-70 74-10M-58-21v70q0 15 15 15h86q15 0 15-15v-70"
+              stroke="url(#swap-house)" strokeWidth="10" />
+            <path d="M-28-6h56L14-20M28-6 14 8" stroke="#fffdf9" strokeWidth="8" />
+            <path d="M28 26h-56l14 14M-28 26l14-14" stroke="#ffab70" strokeWidth="8" />
+          </g>
+          {label && (
+            <text x="200" y="215" textAnchor="middle" className="font-display" fill="currentColor"
+              fontWeight="700" fontSize="27" letterSpacing="-.8">{label}</text>
+          )}
         </svg>
       );
     case "tutor":

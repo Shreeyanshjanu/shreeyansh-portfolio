@@ -232,15 +232,16 @@ export const projects: {
   },
   {
     name: "HostelSwap",
-    subtitle: "Hostel Room Swap Matchmaker",
+    subtitle: "Room swap matching for LPU students",
     description:
-      "A Flutter and FastAPI application designed to help students find suitable hostel room-swap matches.",
-    tags: ["Flutter", "FastAPI", "Supabase", "Riverpod", "Firebase Cloud Messaging", "RAG"],
+      "Verified LPU students can find someone who wants to trade hostel rooms. Contact details stay private until both students confirm the match.",
+    tags: ["Flutter", "Dart", "FastAPI", "Firebase", "Firestore", "Groq"],
     category: "Full-stack",
     art: "swap",
+    previewLabel: "HostelSwap",
     image: "",
-    github: "",
-    demo: "",
+    github: "https://github.com/Shreeyanshjanu/HostelSwap",
+    demo: "https://shreeyanshjanu.github.io/HostelSwap/",
   },
   {
     name: "Offline Multilingual Transceiver",
