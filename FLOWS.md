@@ -4,6 +4,9 @@
 - Start: home. Check the portrait and Codolio hover, social and resume destinations.
 - Use the header and mobile menu to visit About me, Skills, Portfolio, Achievements and Contact. Explore leads to Portfolio. Back to top returns home.
 
+## Explore
+- Under About me, check the compass before Explore and the colored server, brain and device icons to the left of the three titles. Check wrapping on phones, hover contrast and the Portfolio destination.
+
 ## Skills
 - Open Skills on desktop and mobile. Check the layered section symbol, five distinct category symbols, readable headings, no horizontal overflow and all 30 individual labels and icons.
 

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Brain, Braces, MonitorSmartphone, Server, ServerCog, BrainCircuit, ToolCase, Smartphone, Database, ExternalLink,
-  type LucideIcon,
+  Compass, type LucideIcon,
   GraduationCap, ArrowUp, Send, Mail, Briefcase, Trophy, Sparkles, Layers, Network, Bot, MessageSquareText,
 } from "lucide-react";
 import {
@@ -22,7 +22,19 @@ const skillIcons: Record<SkillIcon, { Icon: LucideIcon; colors: string }> = {
   brain: { Icon: BrainCircuit, colors: "bg-violet-50 text-violet-700" },
   wrench: { Icon: ToolCase, colors: "bg-orange-50 text-orange-700" },
 };
-const focusIcons = [Database, Brain, Smartphone];
+
+function CategoryHeading({ icon, title }: { icon: SkillIcon; title: string }) {
+  const { Icon, colors } = skillIcons[icon];
+  return (
+    <h3 className="flex items-center gap-3 font-sans text-sm font-bold uppercase leading-5 tracking-[0.12em]">
+      <span aria-hidden="true" className={`grid size-12 shrink-0 place-items-center rounded-lg ${colors}`}>
+        <Icon className="size-7 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110" strokeWidth={1.8} />
+      </span>
+      <span className="text-balance">{title}</span>
+    </h3>
+  );
+}
+
 const glyphs: Record<SkillGlyph, React.ElementType> = {
   database: Database, brain: Brain, network: Network, layers: Layers, bot: Bot, sparkles: Sparkles, server: Server, message: MessageSquareText,
 };
@@ -39,21 +51,19 @@ export function About() {
         <Reveal delay={0.15} className="mt-10 flex justify-center">
           <a href="#portfolio" className="group relative inline-flex items-center gap-3 border-y-2 border-ink px-6 py-2.5 text-sm font-bold uppercase tracking-[0.2em]">
             <span className="absolute inset-0 origin-left scale-x-0 bg-ink transition-transform duration-500 group-hover:scale-x-100" />
-            <span className="relative transition-colors duration-500 group-hover:text-white">Explore</span>
+            <span className="relative inline-flex items-center gap-2.5 transition-colors duration-500 group-hover:text-white">
+              <Compass aria-hidden="true" className="size-5" /> Explore
+            </span>
           </a>
         </Reveal>
 
         <div className="mt-20 grid gap-px overflow-hidden border border-neutral-200 bg-neutral-200 md:grid-cols-3">
-          {focusAreas.map((f, i) => {
-            const Icon = focusIcons[i % focusIcons.length];
-            return (
-              <Reveal key={f.title} delay={0.08 * i} className="group bg-white p-8 transition-colors duration-500 hover:bg-ink">
-                <Icon className="size-8 text-ink transition-colors duration-500 group-hover:text-white" strokeWidth={1.6} />
-                <h3 className="mt-6 font-sans text-sm font-bold uppercase tracking-[0.16em] transition-colors duration-500 group-hover:text-white">{f.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-neutral-500 transition-colors duration-500 group-hover:text-neutral-400">{f.text}</p>
-              </Reveal>
-            );
-          })}
+          {focusAreas.map((f, i) => (
+            <Reveal key={f.title} delay={0.08 * i} className="group bg-white p-5 text-ink transition-colors duration-500 hover:bg-ink hover:text-white sm:p-7 md:max-lg:p-4 lg:px-6">
+              <CategoryHeading icon={f.icon} title={f.title} />
+              <p className="mt-5 text-sm leading-7 text-neutral-600 transition-colors duration-500 group-hover:text-neutral-300">{f.text}</p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -77,17 +87,11 @@ export function Skills() {
         </Reveal>
         <div className="mt-14 grid gap-5 md:grid-cols-2 md:max-lg:grid-flow-dense lg:grid-cols-6">
           {skillGroups.map((g, i) => {
-            const { Icon, colors } = skillIcons[g.icon];
             const span = i < 2 ? "lg:col-span-3" : i === 3 ? "md:col-span-2" : "lg:col-span-2";
             return (
               <Reveal key={g.title} delay={0.06 * i} className={span}>
                 <article className="group h-full border border-neutral-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[8px_8px_0_#0b0b0b]">
-                  <h3 className="flex items-center gap-3 font-sans text-sm font-bold uppercase leading-5 tracking-[0.12em]">
-                    <span aria-hidden="true" className={`grid size-12 shrink-0 place-items-center rounded-lg ${colors}`}>
-                      <Icon className="size-7 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110" strokeWidth={1.8} />
-                    </span>
-                    <span className="text-balance">{g.title}</span>
-                  </h3>
+                  <CategoryHeading icon={g.icon} title={g.title} />
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {g.items.map((s) => {
                       const Glyph = s.icon ? glyphs[s.icon] : null;

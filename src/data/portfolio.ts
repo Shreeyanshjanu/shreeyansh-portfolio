@@ -68,17 +68,20 @@ export const socials = {
 };
 
 /** The three focus areas shown under "About me". */
-export const focusAreas = [
+export const focusAreas: { title: string; icon: SkillIcon; text: string }[] = [
   {
     title: "Backend Engineering",
+    icon: "server",
     text: "Designing REST APIs with FastAPI, modelling data in PostgreSQL and Supabase, and wiring up Firebase services.",
   },
   {
     title: "AI / ML & LLM Apps",
+    icon: "brain",
     text: "Building RAG pipelines, agentic workflows with LangChain and LangGraph, and deep-learning models for vision tasks.",
   },
   {
     title: "Mobile Development",
+    icon: "layout",
     text: "Shipping cross-platform Flutter apps, from state management to push notifications and app releases.",
   },
 ];
