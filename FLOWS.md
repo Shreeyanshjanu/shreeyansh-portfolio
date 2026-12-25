@@ -12,4 +12,5 @@
 
 ## Projects and contact
 - Filter Portfolio by AI / ML, Full-stack, Mobile and All. Expect 3, 1, 2 and 6 cards. Unassigned links stay inactive.
+- In All and AI / ML, check the Smart Waste Detection recycling mark, description and tags. The preview and Live demo open Smart Waste on Streamlit; GitHub opens the waste-detection-live-app repository. Each opens in a new tab.
 - Check Experience, Achievements, coding profiles and Education, then type in the contact fields and verify required-field validation without sending anything.

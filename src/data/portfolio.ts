@@ -170,6 +170,7 @@ export const projects: {
   tags: string[];
   category: ProjectCategory;
   art: ProjectArt;
+  previewLabel?: string; // Optional wordmark for the illustrated project preview.
   image: string;
   github: string;
   demo: string;
@@ -200,16 +201,17 @@ export const projects: {
     demo: "",
   },
   {
-    name: "Waste Detection System",
-    subtitle: "Deep Learning-Based Waste Detection",
+    name: "Smart Waste Detection",
+    subtitle: "Computer vision for recycling",
     description:
-      "Waste detection using YOLOv6 with a FastAPI backend and Flutter frontend, including a facial recognition system.",
-    tags: ["Python", "YOLOv6", "FastAPI", "Flutter", "Database Integration"],
+      "Users sign in with their face, then take or upload a photo to classify a waste item. A dashboard tracks their recycling points and scan history.",
+    tags: ["Python", "Streamlit", "FastAPI", "YOLO", "ONNX Runtime", "Supabase"],
     category: "AI / ML",
     art: "detect",
+    previewLabel: "Smart Waste",
     image: "",
-    github: "",
-    demo: "",
+    github: "https://github.com/Shreeyanshjanu/waste-detection-live-app",
+    demo: "https://shreeyansh-smart-waste.streamlit.app/",
   },
   {
     name: "Offline Multilingual Transceiver",

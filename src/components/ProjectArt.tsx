@@ -1,7 +1,7 @@
 import type { ProjectArt as Art } from "@/data/portfolio";
 
-/** Monochrome illustrated previews used until real screenshots are added. */
-export default function ProjectArt({ art }: { art: Art }) {
+/** Illustrated previews used when no project screenshot is configured. */
+export default function ProjectArt({ art, label }: { art: Art; label?: string }) {
   const s = { stroke: "currentColor", fill: "none", strokeWidth: 2 } as const;
   const common = "h-full w-full text-white transition-transform duration-700 ease-out group-hover:scale-[1.04]";
 
@@ -44,16 +44,27 @@ export default function ProjectArt({ art }: { art: Art }) {
     case "detect":
       return (
         <svg viewBox="0 0 400 250" className={common} aria-hidden="true">
-          <path d="M60 205h280" {...s} opacity=".3" />
-          <path d="M95 205l15-70h50l15 70Z" fill="currentColor" opacity=".12" />
-          <circle cx="250" cy="175" r="30" fill="currentColor" opacity=".12" />
-          <rect x="82" y="118" width="106" height="100" {...s} strokeDasharray="10 6" />
-          <rect x="82" y="100" width="70" height="18" fill="currentColor" />
-          <text x="88" y="113" fontSize="11" fontWeight="700" fill="#0b0b0b" fontFamily="sans-serif">plastic 0.94</text>
-          <rect x="210" y="133" width="80" height="80" {...s} strokeDasharray="10 6" />
-          <rect x="210" y="115" width="62" height="18" fill="currentColor" />
-          <text x="216" y="128" fontSize="11" fontWeight="700" fill="#0b0b0b" fontFamily="sans-serif">metal 0.88</text>
-          {[[320, 40], [340, 40], [340, 60]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill="currentColor" opacity=".5" />)}
+          <defs>
+            <radialGradient id="waste-halo">
+              <stop stopColor="#16be84" stopOpacity=".21" />
+              <stop offset="1" stopColor="#16be84" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <g transform={label ? "translate(200 110)" : "translate(200 133)"}>
+            <circle cy="-8" r="115" fill="url(#waste-halo)" />
+            <path d="M-70-54v-10q0-14 14-14h10 M46-78h10q14 0 14 14v10 M70 38v10q0 14-14 14H46 M-46 62h-10q-14 0-14-14V38"
+              fill="none" stroke="#e6fff5" strokeWidth="3.5" strokeLinecap="round" />
+            {["#85f5bd", "#40dca3", "#17b88b"].map((fill, i) => (
+              <g key={fill} transform={`rotate(${i * 120})`}>
+                <path d="M-25-36l12-21q3-5 9-5h13q5 0 8 5l15 26 10-6-5 30-28-11 9-5L1-52l-12 24Z" fill={fill} />
+                <path d="M-25-36l12-21q3-5 9-5h1l6 13-14 21Z" fill="#003b32" opacity=".32" />
+              </g>
+            ))}
+          </g>
+          {label && (
+            <text x="200" y="215" textAnchor="middle" className="font-display" fill="currentColor"
+              fontWeight="700" fontSize="27" letterSpacing="-.8">{label}</text>
+          )}
         </svg>
       );
     case "wave":

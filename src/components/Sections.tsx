@@ -156,9 +156,18 @@ export function Projects() {
                     <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(min-width: 768px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   ) : (
-                    <div className="absolute inset-0 p-6"><ProjectArt art={p.art} /></div>
+                    <div className="absolute inset-0 p-6"><ProjectArt art={p.art} label={p.previewLabel} /></div>
                   )}
                   <span className="absolute left-4 top-4 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-ink">{p.category}</span>
+                  {p.demo && (
+                    <a href={p.demo} target="_blank" rel="noopener noreferrer"
+                      aria-label={`Open ${p.name} live demo in a new tab`}
+                      className="absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+                      <span className="absolute bottom-4 right-4 grid size-9 place-items-center rounded-full border border-white/40 bg-ink/70 text-white transition-colors hover:bg-white hover:text-ink">
+                        <ExternalLink aria-hidden="true" className="size-4" />
+                      </span>
+                    </a>
+                  )}
                   {p.status && (
                     <span className="absolute right-4 top-4 flex items-center gap-1.5 border border-white/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
                       <span className="size-1.5 rounded-full bg-white motion-safe:animate-pulse" /> {p.status}
