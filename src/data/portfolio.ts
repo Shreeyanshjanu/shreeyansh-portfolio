@@ -15,7 +15,7 @@ export type SkillIcon =
 export type ProjectCategory = "AI / ML" | "Mobile" | "Full-stack";
 
 export type ProjectArt =
-  | "swap" | "tutor" | "detect" | "phone-server" | "object-editor" | "wave" | "satellite" | "api";
+  | "swap" | "tutor" | "detect" | "phone-server" | "object-editor" | "wave";
 
 export const site = {
   /** Used for <title>, Open Graph and the footer. */
@@ -255,31 +255,6 @@ export const projects: {
     image: "",
     github: "https://github.com/Shreeyanshjanu/offline-multilingual-transceiver",
     demo: "https://shreeyanshjanu.github.io/offline-multilingual-transceiver/#how",
-  },
-  {
-    name: "Satellite Super Resolution",
-    subtitle: "Deep Learning Satellite Image Enhancement",
-    description:
-      "Enhancing medium-resolution satellite imagery using deep learning-based super-resolution techniques.",
-    tags: ["Python", "Deep Learning", "Satellite Imagery", "FastAPI"],
-    category: "AI / ML",
-    art: "satellite",
-    image: "",
-    github: "",
-    demo: "",
-  },
-  {
-    name: "API Dash / AI Evaluation",
-    subtitle: "Multimodal AI & Agent API Evaluation",
-    description:
-      "An ongoing exploration of multimodal AI and agent API evaluation, including integration and testing of different AI providers.",
-    tags: ["Flutter", "Dart", "AI APIs", "Generative AI"],
-    category: "Mobile",
-    art: "api",
-    image: "",
-    github: "",
-    demo: "",
-    status: "Ongoing",
   },
 ];
 

@@ -15,7 +15,7 @@
 - Open Skills on desktop and mobile. Check the layered section symbol, five distinct category symbols, readable headings, no horizontal overflow and all 30 individual labels and icons.
 
 ## Projects and contact
-- Filter Portfolio by AI / ML, Full-stack, Mobile and All. Expect 4, 1, 3 and 8 cards. Unassigned links stay inactive.
+- Filter Portfolio by AI / ML, Full-stack, Mobile and All. Expect 3, 1, 2 and 6 cards. The final row in All contains HostelSwap and iTantra.
 - Selective Object Editor appears fourth in All and third in AI / ML. Check its color-wheel mark, GitHub repository and Hugging Face Space via both the preview and Live demo.
 - HostelSwap appears fifth in All and alone under Full-stack. Verify the house and arrows, GitHub repository, and GitHub Pages site via the preview and Live demo.
 - iTantra appears sixth in All and second in Mobile. Check the green waveform and repository. Both the preview and Live demo should open the interactive "How it works" section at #how.
