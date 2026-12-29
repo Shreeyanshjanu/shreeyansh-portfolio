@@ -5,6 +5,8 @@
 - Check the production deployment's Git source against the latest commit on main.
 
 ## Portfolio navigation
+- At 354×679 and 980×1875 with touch, open the menu at the top and after scrolling to About and Experience. The opaque menu must fill the viewport; no white links should spill onto the page. Close and reopen without losing the page position.
+- Check navigation by touch and keyboard, Escape, a short landscape screen, and resizing across 1024px. The last link stays reachable and page scrolling returns after closing.
 - Start: home. Check the portrait and Codolio hover, social and resume destinations.
 - Use the header and mobile menu to visit About me, Skills, Portfolio, Achievements and Contact. Explore leads to Portfolio. Back to top returns home.
 

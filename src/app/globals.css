@@ -14,6 +14,23 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
+html:has(#mobile-menu[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#mobile-menu {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-menu[open] nav {
+    animation: menu-enter 180ms ease-out;
+  }
+  @keyframes menu-enter {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

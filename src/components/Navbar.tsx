@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { profile } from "@/data/portfolio";
 
@@ -14,7 +13,7 @@ const links = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -24,8 +23,13 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-  }, [open]);
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) menu.current?.close();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
 
   return (
     <header
@@ -65,44 +69,41 @@ export default function Navbar() {
 
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => menu.current?.showModal()}
           aria-label="Open menu"
-          aria-expanded={open}
-          className={`lg:hidden ${scrolled ? "text-white" : "text-ink"}`}
+          aria-haspopup="dialog"
+          aria-controls="mobile-menu"
+          className={`grid size-11 place-items-center lg:hidden ${scrolled ? "text-white" : "text-ink"}`}
         >
           <Menu className="size-7" />
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex flex-col bg-ink px-6 py-6 text-white lg:hidden"
-          >
-            <div className="flex items-center justify-between">
-              <span className="flex size-11 items-center justify-center border-[3px] border-white font-display text-lg font-extrabold">
-                {profile.initials}
-              </span>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close menu">
-                <X className="size-7" />
-              </button>
-            </div>
-            <ul className="mt-16 flex flex-col gap-7">
-              {[...links, { href: "#contact", label: "Contact me" }].map((l, i) => (
-                <motion.li key={l.href} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i + 0.1 }}>
-                  <a href={l.href} onClick={() => setOpen(false)} className="font-display text-4xl font-bold">
-                    {l.label}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* showModal puts this in the browser's top layer, outside the blurred header's bounds. */}
+      <dialog ref={menu} id="mobile-menu" aria-label="Site menu"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-ink text-white open:flex open:flex-col backdrop:bg-ink">
+        <div className="flex shrink-0 items-center justify-between px-6 py-5">
+          <span className="grid size-11 place-items-center border-[3px] border-white font-display text-lg font-extrabold">
+            {profile.initials}
+          </span>
+          <button type="button" onClick={() => menu.current?.close()} aria-label="Close menu"
+            className="grid size-11 place-items-center">
+            <X className="size-7" />
+          </button>
+        </div>
+        <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6">
+          <ul className="flex flex-col gap-[clamp(0.5rem,3dvh,1.75rem)] pt-[clamp(0.5rem,6dvh,4rem)] pb-10">
+            {[...links, { href: "#contact", label: "Contact me" }].map((link) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={() => menu.current?.close()}
+                  className="flex min-h-11 items-center font-display text-[clamp(1.5rem,9vw,2.25rem)] leading-tight font-bold [overflow-wrap:anywhere]">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </dialog>
     </header>
   );
 }
